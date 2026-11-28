@@ -39,23 +39,51 @@ const raceControlState: RaceControlSnapshot = {
   neutralization: null,
 };
 
+const incidentDrivers = new Set<number>();
+const speedPenaltyOverrides = new Map<number, boolean>();
+
+export function isRaceControlSpeedPenaltyActive(): boolean {
+  return raceControlState.flag === RaceControlState.YellowFlag ||
+    raceControlState.neutralization !== null;
+}
+
+export function registerIncidentDriver(playerId: number): void {
+  incidentDrivers.add(playerId);
+}
+
+export function setRaceControlSpeedPenalty(playerId: number, enabled: boolean): void {
+  speedPenaltyOverrides.set(playerId, enabled);
+}
+
+export function shouldApplyRaceControlSpeedPenalty(playerId: number, isLapped: boolean): boolean {
+  return speedPenaltyOverrides.get(playerId) ?? (!incidentDrivers.has(playerId) && !isLapped);
+}
+
+function clearSpeedPenaltyOverrides(): void {
+  incidentDrivers.clear();
+  speedPenaltyOverrides.clear();
+}
+
 export function getRaceControlState(): Readonly<RaceControlSnapshot> {
   return raceControlState;
 }
 
 export function setFlagState(flag: FlagState): void {
   raceControlState.flag = flag;
+  if (!isRaceControlSpeedPenaltyActive()) clearSpeedPenaltyOverrides();
 }
 
 export function setNeutralizationState(
   neutralization: NeutralizationState | null
 ): void {
   raceControlState.neutralization = neutralization;
+  if (!isRaceControlSpeedPenaltyActive()) clearSpeedPenaltyOverrides();
 }
 
 export function resetRaceControlState(): void {
   raceControlState.flag = RaceControlState.GreenFlag;
   raceControlState.neutralization = null;
+  clearSpeedPenaltyOverrides();
 }
 
 export function isFlagState(value: string): value is FlagState {

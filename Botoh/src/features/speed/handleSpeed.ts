@@ -5,6 +5,7 @@ import { isSCActive, isPlayerLapped } from "../commands/flagsAndVSC/handleSCComm
 import {
   getRaceControlState,
   RaceControlState,
+  shouldApplyRaceControlSpeedPenalty,
 } from "../commands/flagsAndVSC/raceControl";
 import { getRunningPlayers, vectorSpeed } from "../utils";
 import { calculateTotalGripMultiplier } from "./grip/calculateTotalGripMultiplier";
@@ -42,6 +43,7 @@ export function controlPlayerSpeed(
     }
 
     const currentSpeed = vectorSpeed(disc.xspeed, disc.yspeed);
+    const hasSpeedPenalty = isNeutralized && shouldApplyRaceControlSpeedPenalty(p.id, isPlayerLapped(p.id));
 
     const slipstreamData = calculateSlipstreamEffect(
       p,
@@ -58,7 +60,8 @@ export function controlPlayerSpeed(
       playerInfo,
       slipstreamData.effectiveSlipstream,
       currentTime,
-      room
+      room,
+      vsc && hasSpeedPenalty,
     );
 
     const baseGravity = getPitAndVscGravity(
@@ -67,8 +70,7 @@ export function controlPlayerSpeed(
       gripMultiplier,
       playerInfo,
       currentTime,
-      isNeutralized,
-      isPlayerLapped(p.id)
+      hasSpeedPenalty,
     );
 
     const directionChangerGravity = getDirectionChangerGravity(

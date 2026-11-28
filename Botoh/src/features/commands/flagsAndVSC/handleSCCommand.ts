@@ -8,10 +8,12 @@ import { getPlayerAndDiscs } from "../../playerFeatures/getPlayerAndDiscs";
 import { getRunningPlayers } from "../../utils";
 import { Teams } from "../../changeGameState/teams";
 import { positionList } from "../gameMode/race/positionList";
-import { RaceControlState, setFlagState, setNeutralizationState } from "./raceControl";
+import { RaceControlState, registerIncidentDriver, setFlagState, setNeutralizationState } from "./raceControl";
+import { handleSpeedPenaltyCommand } from "./handleSpeedPenaltyCommand";
 import { applyPlayerCollision } from "../../changePlayerState/playerCollision";
 import { ghostMode } from "../../changePlayerState/ghost";
 import { playerList } from "../../changePlayerState/playerList";
+import { vsc } from "../../safetyCar/vsc";
 import { setTimeout, clearTimeout, setInterval, clearInterval } from "../../changeGameState/raceTimers";
 
 let scActive = false;
@@ -24,7 +26,8 @@ let lappedCarDeficits: { [key: number]: number } = {};
 export function handleSCCommand(
   byPlayer?: PlayerObject,
   args?: string[],
-  room?: RoomObject
+  room?: RoomObject,
+  incidentPlayerId?: number,
 ) {
   if (!room) {
     return;
@@ -34,7 +37,12 @@ export function handleSCCommand(
     return;
   }
 
-  const arg = args?.[0]?.toLowerCase();
+  const [rawArg, ...commandArgs] = args ?? [];
+  const arg = rawArg?.toLowerCase();
+  if (arg === "penalty" && byPlayer) {
+    handleSpeedPenaltyCommand(byPlayer, commandArgs, room, "!sc");
+    return;
+  }
   
   if (arg === "on") {
     if (scActive) {
@@ -42,6 +50,17 @@ export function handleSCCommand(
         sendErrorMessage(room, MESSAGES.SAFETY_CAR(), byPlayer.id);
       }
       return;
+    }
+
+    const incidentArg = args?.[1];
+    if (incidentArg !== undefined) {
+      const playerId = Number(incidentArg);
+      if (!/^\d+$/.test(incidentArg) ||
+          !room.getPlayerList().some(player => player.id === playerId && player.team === Teams.RUNNERS)) {
+        if (byPlayer) sendErrorMessage(room, MESSAGES.RACE_CONTROL_NO_TARGETS(), byPlayer.id);
+        return;
+      }
+      incidentPlayerId = playerId;
     }
 
     if (scCountdownTimeout) {
@@ -60,6 +79,7 @@ export function handleSCCommand(
 
     scActive = true;
     setNeutralizationState(RaceControlState.SafetyCar);
+    if (incidentPlayerId !== undefined) registerIncidentDriver(incidentPlayerId);
 
     scCountdownTimeout = setTimeout(() => {
       sendAlertMessage(room, MESSAGES.SAFETY_CAR());
@@ -183,7 +203,7 @@ export function handleSCCommand(
 
     scActive = false;
     setFlagState(RaceControlState.GreenFlag);
-    setNeutralizationState(null);
+    setNeutralizationState(vsc ? RaceControlState.VirtualSafetyCar : null);
     
     lappedCars.clear();
     const allPlayers = room.getPlayerList();

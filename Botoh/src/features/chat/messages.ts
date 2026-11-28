@@ -24,6 +24,34 @@ function replaceTemplateString(
 }
 
 export const MESSAGES = {
+  RACE_CONTROL_PENALTY_USAGE: (command: string): LocalizedMessageFunction => ({
+    en: replaceTemplateString(en_messages.RACE_CONTROL_PENALTY_USAGE, { command }),
+    pt: replaceTemplateString(pt_messages.RACE_CONTROL_PENALTY_USAGE, { command }),
+    es: replaceTemplateString(es_messages.RACE_CONTROL_PENALTY_USAGE, { command }),
+    fr: replaceTemplateString(fr_messages.RACE_CONTROL_PENALTY_USAGE, { command }),
+    tr: replaceTemplateString(tr_messages.RACE_CONTROL_PENALTY_USAGE, { command }),
+  }),
+  RACE_CONTROL_PENALTY_INACTIVE: (): LocalizedMessageFunction => ({
+    en: en_messages.RACE_CONTROL_PENALTY_INACTIVE,
+    pt: pt_messages.RACE_CONTROL_PENALTY_INACTIVE,
+    es: es_messages.RACE_CONTROL_PENALTY_INACTIVE,
+    fr: fr_messages.RACE_CONTROL_PENALTY_INACTIVE,
+    tr: tr_messages.RACE_CONTROL_PENALTY_INACTIVE,
+  }),
+  RACE_CONTROL_NO_TARGETS: (): LocalizedMessageFunction => ({
+    en: en_messages.RACE_CONTROL_NO_TARGETS,
+    pt: pt_messages.RACE_CONTROL_NO_TARGETS,
+    es: es_messages.RACE_CONTROL_NO_TARGETS,
+    fr: fr_messages.RACE_CONTROL_NO_TARGETS,
+    tr: tr_messages.RACE_CONTROL_NO_TARGETS,
+  }),
+  RACE_CONTROL_PENALTY_UPDATED: (count: number): LocalizedMessageFunction => ({
+    en: replaceTemplateString(en_messages.RACE_CONTROL_PENALTY_UPDATED, { count: String(count) }),
+    pt: replaceTemplateString(pt_messages.RACE_CONTROL_PENALTY_UPDATED, { count: String(count) }),
+    es: replaceTemplateString(es_messages.RACE_CONTROL_PENALTY_UPDATED, { count: String(count) }),
+    fr: replaceTemplateString(fr_messages.RACE_CONTROL_PENALTY_UPDATED, { count: String(count) }),
+    tr: replaceTemplateString(tr_messages.RACE_CONTROL_PENALTY_UPDATED, { count: String(count) }),
+  }),
   BANKING_USAGE: (): LocalizedMessageFunction => ({
     en: en_messages.BANKING_USAGE, es: es_messages.BANKING_USAGE,
     fr: fr_messages.BANKING_USAGE, tr: tr_messages.BANKING_USAGE, pt: pt_messages.BANKING_USAGE,
