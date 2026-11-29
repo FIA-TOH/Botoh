@@ -1,4 +1,8 @@
 {
+  "RACE_CONTROL_PENALTY_USAGE": "Use {{command}} penalty <on|off> <ID do piloto|gt|hyper>.",
+  "RACE_CONTROL_PENALTY_INACTIVE": "Só é possível ajustar a penalidade de velocidade durante bandeira amarela, safety car ou safety car virtual.",
+  "RACE_CONTROL_NO_TARGETS": "Nenhum piloto corresponde ao alvo informado.",
+  "RACE_CONTROL_PENALTY_UPDATED": "Penalidade de velocidade ajustada para {{count}} piloto(s).",
   "BANKING_USAGE": "Uso: !banking <on|off|status>",
   "BANKING_CONFIG_USAGE": "Uso: !banking_set <zona> <parâmetro> <valor> ou !banking_set <zona> <reset|status>. Valores devem respeitar a geometria e os limites. Parâmetros: {{fields}}",
   "BANKING_STATUS": "Banking {{state}} | Zonas e ajustes: {{settings}}",

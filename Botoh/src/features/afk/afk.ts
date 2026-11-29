@@ -372,7 +372,7 @@ export function handlePlayerLeave(player: PlayerObject, room: RoomObject) {
     const afkDuration = currentGameTime - activity.lastActivityTime;
     
     if (afkDuration >= 5 && !presentationLap) {
-      handleSCCommand(undefined, ["on"], room);
+      handleSCCommand(undefined, ["on"], room, playerId);
       safetyCarActivatedForAfkLeave = true;
       
       if (

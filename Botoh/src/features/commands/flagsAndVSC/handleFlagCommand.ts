@@ -15,10 +15,12 @@ import { clearAllAfkActivities } from "../../afk/afk";
 import { getPlayerAndDiscs } from "../../playerFeatures/getPlayerAndDiscs";
 import { vsc, changeVSC } from "../../safetyCar/vsc";
 import { isSCActive } from "./handleSCCommand";
+import { handleSpeedPenaltyCommand } from "./handleSpeedPenaltyCommand";
 import {
   getRaceControlState,
   isFlagCommandArg,
   RaceControlState,
+  registerIncidentDriver,
   resetRaceControlState,
   setFlagState,
 } from "./raceControl";
@@ -52,6 +54,10 @@ export function handleFlagCommand(
   }
 
   const flagChoosen = args[0]?.toLowerCase();
+  if (flagChoosen === "penalty" && byPlayer) {
+    handleSpeedPenaltyCommand(byPlayer, args.slice(1), room, "!flag");
+    return;
+  }
   if (!isFlagCommandArg(flagChoosen)) {
     if (byPlayer) {
       sendErrorMessage(room, MESSAGES.NON_EXISTENT_COMMAND(), byPlayer.id);
@@ -113,7 +119,12 @@ export function handleFlagCommand(
       handleAvatar(Situacions.Flag, player.p, room, undefined, ["🟩"], [5000]);
     });
   } else if (flagChoosen === "yellow" && !isSCActive()) {
+    if (playerChoosen !== undefined && (!/^\d+$/.test(playerChoosen) || playerEscolhido.length === 0)) {
+      if (byPlayer) sendErrorMessage(room, MESSAGES.RACE_CONTROL_NO_TARGETS(), byPlayer.id);
+      return;
+    }
     setFlagState(RaceControlState.YellowFlag);
+    if (playerNumero !== undefined) registerIncidentDriver(playerNumero);
 
     sendYellowMessage(room, MESSAGES.YELLOW_FLAG());
     sendYellowMessage(room, MESSAGES.YELLOW_FLAG_TWO());

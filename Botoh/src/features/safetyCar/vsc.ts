@@ -9,13 +9,17 @@ import { clearPlayerAfkActivity, isPlayerMovingAtComeBackSpeed } from "../afk/af
 import { Teams } from "../changeGameState/teams";
 import { getEffectiveLeagueScuderiaId, playerList } from "../changePlayerState/playerList";
 import {
+  getRaceControlState,
   RaceControlState,
+  registerIncidentDriver,
   setNeutralizationState,
 } from "../commands/flagsAndVSC/raceControl";
 
 export function changeVSC() {
   vsc = !vsc;
-  setNeutralizationState(vsc ? RaceControlState.VirtualSafetyCar : null);
+  if (getRaceControlState().neutralization !== RaceControlState.SafetyCar) {
+    setNeutralizationState(vsc ? RaceControlState.VirtualSafetyCar : null);
+  }
 }
 
 export function deployVSCAutomatically(room: any, playerId?: number) {
@@ -32,6 +36,7 @@ export function deployVSCAutomatically(room: any, playerId?: number) {
   }
   
   changeVSC();
+  if (playerId !== undefined) registerIncidentDriver(playerId);
 
   const { resetAllAfkCounters } = require("../afk/afk");
   resetAllAfkCounters(room);
@@ -117,7 +122,7 @@ export function checkVSCDuration(room: any) {
 
     if (shouldDeploySafetyCar) {
       const { handleSCCommand } = require("../commands/flagsAndVSC/handleSCCommand");
-      handleSCCommand(undefined, ["on"], room);
+      handleSCCommand(undefined, ["on"], room, vscTriggeredByPlayer);
     } else {
       const { sendGreenMessage } = require("../chat/chat");
       const { MESSAGES } = require("../chat/messages");

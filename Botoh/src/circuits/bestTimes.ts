@@ -44,6 +44,7 @@ const trackNameMapping: { [key: string]: string } = {
   lemansday: "Le Mans Circuit - Day - By Rodri and Ximb",
   daytohnawecnight: "Daytohna 24hs Night by Rodri&Samusca&Ximb",
   daytohnawecday: "Daytohna 24hs Day by Rodri&Samusca&Ximb",
+  sebring: "Sebring International Raceway By Nanoseb",
   cano: "Circuito Urbano de La Villa Cano - By Ximb",
   virginia: "Virginia International Raceway by DavidMC49",
   tandil: "Tandil City by Metilazo",
@@ -147,6 +148,7 @@ export const bestTimes: { [key: string]: [number, string, string] } = {
   lemansday: [100.000, "undefined", "Le Mans Circuit - Day - By Rodri and Ximb"],
   daytohnawecnight: [40.000, "undefined", "Daytohna 24hs Night by Rodri&Samusca&Ximb"],
   daytohnawecday: [40.000, "undefined", "Daytohna 24hs Day by Rodri&Samusca&Ximb"],
+  sebring: [50.000, "undefined", "Sebring International Raceway By Nanoseb"],
 
   cano: [
     49.764,

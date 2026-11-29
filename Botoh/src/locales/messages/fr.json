@@ -1,4 +1,8 @@
 {
+  "RACE_CONTROL_PENALTY_USAGE": "Utilisez {{command}} penalty <on|off> <ID du pilote|gt|hyper>.",
+  "RACE_CONTROL_PENALTY_INACTIVE": "La pénalité de vitesse est réglable uniquement sous drapeau jaune, voiture de sécurité ou voiture de sécurité virtuelle.",
+  "RACE_CONTROL_NO_TARGETS": "Aucun pilote ne correspond à la cible indiquée.",
+  "RACE_CONTROL_PENALTY_UPDATED": "Pénalité de vitesse mise à jour pour {{count}} pilote(s).",
   "BANKING_USAGE": "Usage : !banking <on|off|status>",
   "BANKING_CONFIG_USAGE": "Usage : !banking_set <zone> <paramètre> <valeur> ou !banking_set <zone> <reset|status>. Respectez la géométrie et les limites. Paramètres : {{fields}}",
   "BANKING_STATUS": "Banking {{state}} | Zones et réglages : {{settings}}",

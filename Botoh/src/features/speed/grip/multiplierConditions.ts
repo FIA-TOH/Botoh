@@ -4,7 +4,6 @@ import { constants } from "../constants";
 import { calculateGripForDryConditions } from "./dryCondition";
 import { slipstreamEnabled, gasEnabled } from "../handleSlipstream";
 import { ersActivated, ersPenalty } from "../fuel&Ers/ers";
-import { vsc } from "../../safetyCar/vsc";
 import { fuelGripCalc } from "../fuel&Ers/fuelGrip";
 import { engineGripCalc } from "../development/engine";
 import { chassiGripCalc } from "../development/chassi";
@@ -23,10 +22,11 @@ export function calculateGripMultiplierForConditions(
   isUsingErsInco: boolean,
   isUsingErs: boolean,
   room: RoomObject,
+  hasVscSpeedPenalty: boolean,
 ) {
   const p = playerList[player.id];
 
-  if (playerList.inPitLane || vsc) {
+  if (playerList.inPitLane || hasVscSpeedPenalty) {
     return;
   } else {
     let grip = constants.NORMAL_SPEED;

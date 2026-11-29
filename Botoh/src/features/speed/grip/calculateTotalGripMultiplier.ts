@@ -3,6 +3,7 @@ import { PlayerInfo } from "../../changePlayerState/playerList";
 import { constants } from "../constants";
 import { isCrashWallSlowdownActive } from "../crashWallDetector";
 import { isWECModeEnabled } from "../../changeGameState/wecMode";
+import { vsc } from "../../safetyCar/vsc";
 
 export function calculateTotalGripMultiplier(
   p: PlayerObject,
@@ -11,6 +12,7 @@ export function calculateTotalGripMultiplier(
   effectiveSlipstream: number,
   currentTime: number,
   room: RoomObject,
+  hasVscSpeedPenalty = vsc,
 ) {
   const norm = Math.hypot(disc.xspeed, disc.yspeed);
 
@@ -27,6 +29,7 @@ export function calculateTotalGripMultiplier(
     isIncoherentErs,
     isUsingERS,
     room,
+    hasVscSpeedPenalty,
   );
 
   if (gripMultiplier == null) {

@@ -27,7 +27,10 @@ export function getPitAndVscGravity(
         ? constants.SAFETY_CAR_INDY_SPEED
         : constants.SAFETY_CAR_SPEED;
 
-    limiter = ACTUAL_CIRCUIT.info.pitSpeed ?? defaultNeutralizedSpeed;
+    const circuitPitSpeed = ACTUAL_CIRCUIT.info.pitSpeed;
+    limiter = circuitPitSpeed !== undefined && circuitPitSpeed > 0 && circuitPitSpeed < 1
+      ? circuitPitSpeed
+      : defaultNeutralizedSpeed;
   }
 
   const { xspeed: x, yspeed: y } = disc;
