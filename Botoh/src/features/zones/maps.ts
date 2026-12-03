@@ -116,6 +116,7 @@ import { LEMANSDAY } from "../../circuits/le_mans/lemansday";
 import { DAYTOHNAWECNIGHT } from "../../circuits/daytona/daytohnawecnight";
 import { DAYTOHNAWECDAY } from "../../circuits/daytona/daytohnawecday";
 import { SEBRING } from "../../circuits/sebring/sebring";
+import { NORDEN } from "../../circuits/norden/norde";
 
 
 // import {DAYTONA} from "../circuits/daytona/daytona";
@@ -198,6 +199,7 @@ export const CIRCUITS: Circuit[] = LEAGUE_MODE
       DAYTOHNAWECNIGHT,
       DAYTOHNAWECDAY,
       SEBRING,
+      NORDEN,
       PODIUM,
       WAITROOM,
     ]
@@ -318,6 +320,7 @@ export const CIRCUIT_FILE_NAMES: string[] = LEAGUE_MODE
       "daytohnawecnight.hbs",
       "daytohnawecday.hbs",
       "sebring.hbs",
+      "norden.hbs",
       "podium.hbs",
       "waitRoom.hbs",
     ]
